@@ -1,10 +1,14 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
 #include "game.h"
 #include "input.h"
 
 void playGame(void)
 {
-    const int secretNumber = 42; // The number to guess
+    srand((unsigned int)time(NULL)); // Seed the random number generator
+
+    const int secretNumber = rand() % 100 + 1; // The number to guess
     int guess =0;
     int attempts = 0;
 
